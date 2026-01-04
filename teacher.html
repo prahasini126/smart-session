@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Teacher Dashboard</h2>
+<div id="status">Waiting...</div>
+
+<script>
+setInterval(async () => {
+    const res = await fetch("http://127.0.0.1:5000/analyze");
+    const data = await res.json();
+    document.getElementById("status").innerText =
+        "Status: " + data.status +
+        " | Gaze: " + data.gaze +
+        " | Confused: " + data.confused;
+}, 1000);
+</script>
+
+</body>
+</html>
